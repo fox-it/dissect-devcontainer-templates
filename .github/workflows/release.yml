@@ -1,0 +1,30 @@
+name: "Release devcontainer image"
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (GitHub)
+        uses: actions/checkout@v4
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pre-build and publish dev container image
+        uses: devcontainers/ci@v0.3
+        with:
+          imageName: ghcr.io/fox-it/dissect-devcontainer
+          cacheFrom: ghcr.io/fox-it/dissect-devcontainer
+          push: filter
+          refFilterForPush: refs/heads/main
+          eventFilterForPush: |
+            workflow_dispatch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
