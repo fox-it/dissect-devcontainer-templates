@@ -27,6 +27,8 @@ jobs:
           push: filter
           refFilterForPush: refs/heads/main
           eventFilterForPush: |
+            push
+            schedule
             workflow_dispatch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
