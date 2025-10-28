@@ -11,7 +11,7 @@
             "upgradePackages": "true"
         },
         "ghcr.io/devcontainers/features/python:1": {
-            "toolsToInstall": "tox"
+            "toolsToInstall": "tox, uv"
         },
         "ghcr.io/devcontainers/features/git-lfs:1": {
             "autoPull": true,
@@ -21,7 +21,8 @@
     "customizations": {
         "vscode": {
             "extensions": [
-                "charliermarsh.ruff"
+                "charliermarsh.ruff",
+                "rust-lang.rust-analyzer"
             ],
             "settings": {
                 "python.analysis.autoImportCompletions": true,
@@ -34,9 +35,16 @@
                         "includeAllSymbols": true
                     }
                 ],
+                "python.venvFolders": [
+                    ".venv"
+                ],
                 "[python]": {
                     "editor.formatOnSave": true,
                     "editor.defaultFormatter": "charliermarsh.ruff"
+                },
+                "[rust]": {
+                    "editor.formatOnSave": true,
+                    "editor.defaultFormatter": "rust-lang.rust-analyzer"
                 }
             }
         }
