@@ -13,6 +13,7 @@
         "ghcr.io/devcontainers/features/python:1": {
             "toolsToInstall": "tox, uv"
         },
+        "ghcr.io/devcontainers/features/rust:1": {},
         "ghcr.io/devcontainers/features/git-lfs:1": {
             "autoPull": true,
             "version": "latest"
