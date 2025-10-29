@@ -1,6 +1,6 @@
 {
     "name": "Dissect",
-    "image": "python:3.13-bookworm",
+    "image": "python:3.13-slim-trixie",
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2": {
             "installZsh": "true",
@@ -11,8 +11,9 @@
             "upgradePackages": "true"
         },
         "ghcr.io/devcontainers/features/python:1": {
-            "toolsToInstall": "tox"
+            "toolsToInstall": "tox, uv"
         },
+        "ghcr.io/devcontainers/features/rust:1": {},
         "ghcr.io/devcontainers/features/git-lfs:1": {
             "autoPull": true,
             "version": "latest"
@@ -21,9 +22,14 @@
     "customizations": {
         "vscode": {
             "extensions": [
-                "charliermarsh.ruff"
+                "charliermarsh.ruff",
+                "rust-lang.rust-analyzer"
             ],
             "settings": {
+                "python.venvFolders": [
+                    ".venv"
+                ],
+                "python.defaultInterpreterPath": ".venv/bin/python",
                 "python.analysis.autoImportCompletions": true,
                 "python.analysis.indexing": true,
                 "python.analysis.inlayHints.functionReturnTypes": true,
@@ -34,9 +40,18 @@
                         "includeAllSymbols": true
                     }
                 ],
+                "python.testing.pytestArgs": [
+                    "tests"
+                ],
+                "python.testing.pytestEnabled": true,
+                "python.testing.unittestEnabled": false,
                 "[python]": {
                     "editor.formatOnSave": true,
                     "editor.defaultFormatter": "charliermarsh.ruff"
+                },
+                "[rust]": {
+                    "editor.formatOnSave": true,
+                    "editor.defaultFormatter": "rust-lang.rust-analyzer"
                 }
             }
         }
